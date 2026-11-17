@@ -39,3 +39,55 @@
   font-size: 0.82rem;
   font-weight: 600;
 }
+
+.explore-destination-card__reach {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.5rem 0.65rem;
+  border: 2px solid var(--ink);
+  font-size: 0.82rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.explore-destination-card__reach--now {
+  background: var(--good-soft);
+}
+
+.explore-destination-card__reach--save,
+.explore-destination-card__reach--other {
+  background: var(--paper);
+}
+
+.explore-destination-card__reach ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.explore-destination-card__badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.explore-destination-card__reach--now .explore-destination-card__badge {
+  color: var(--good);
+}
+
+.explore-destination-card__reach--save .explore-destination-card__badge {
+  color: var(--accent);
+}
+
+.explore-destination-card__no-reach {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-style: italic;
+}

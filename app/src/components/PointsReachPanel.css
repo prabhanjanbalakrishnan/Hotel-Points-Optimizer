@@ -1,0 +1,61 @@
+.points-reach {
+  margin: 0 0 2rem;
+  padding: 1.1rem 1.2rem;
+  background: var(--paper-raised);
+  border: 2px solid var(--rule);
+}
+
+.points-reach h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.7rem;
+}
+
+.points-reach__holders {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.points-reach__holders li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.6rem;
+  min-width: 0;
+}
+
+.points-reach__holders span {
+  color: var(--ink-soft);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.points-reach__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.points-reach__controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 600;
+  font-size: 0.82rem;
+  min-width: 0;
+}
+
+.points-reach__controls select {
+  max-width: 100%;
+}
+
+.points-reach__note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  max-width: 680px;
+}

@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useOptimizer } from '../context/OptimizerContext.jsx'
 import destinationsUS from '../data/destinations.json'
@@ -8,6 +8,7 @@ import { US_CITIES } from '../data/usCitiesMajor.js'
 import { INDIA_CITIES } from '../data/indiaCities.js'
 import { INTERNATIONAL_CITIES } from '../data/internationalCities.js'
 import chainsData from '../data/chains.json'
+import creditCards from '../data/creditCards.json'
 import {
   classifyDestinations,
   findCity,
@@ -18,8 +19,16 @@ import {
   LOCAL_RADIUS_KM,
 } from '../utils/distance.js'
 import { resolveDestination, presenceFor } from '../utils/pointsLogic.js'
+import {
+  pointsHolders,
+  makeReach,
+  sortByReach,
+  matchesView,
+  DEFAULT_STAY,
+} from '../utils/exploreLogic.js'
 import CityPicker from '../components/CityPicker.jsx'
 import ExploreDestinationCard from '../components/ExploreDestinationCard.jsx'
+import PointsReachPanel from '../components/PointsReachPanel.jsx'
 import './ExplorePage.css'
 
 // Each home market ranks against up to three destination lists: its own
@@ -82,6 +91,11 @@ export default function ExplorePage() {
   const { state, dispatch } = useOptimizer()
   const navigate = useNavigate()
 
+  // Local to this page, never saved: they're how the user is looking at the list.
+  const [stayNights, setStayNights] = useState(DEFAULT_STAY)
+  const [view, setView] = useState('all')
+  const [sort, setSort] = useState('distance')
+
   const market = MARKETS[state.homeMarket]
   const home = useMemo(() => (market ? findCity(state.homeCity, market.home.places) : null), [
     market,
@@ -104,6 +118,28 @@ export default function ExplorePage() {
     }))
   }, [market, home])
 
+  const holders = useMemo(
+    () =>
+      pointsHolders({
+        memberships: state.memberships,
+        chains: chainsData.chains,
+        bankPoints: state.bankPoints,
+        cards: creditCards.cards,
+      }),
+    [state.memberships, state.bankPoints],
+  )
+  const reachFor = useMemo(() => makeReach(holders, stayNights), [holders, stayNights])
+  const hasPoints = holders.length > 0
+
+  // Filter and order a section's destinations by how reachable they are. With
+  // no funded programs this is the identity, so Explore is unchanged for
+  // someone who hasn't entered points.
+  const prepare = (items) => {
+    if (!hasPoints) return items
+    const ordered = sort === 'reach' ? sortByReach(items, reachFor) : items
+    return ordered.filter((d) => matchesView(view, reachFor(d.name).level))
+  }
+
   // Same lookup the Results page ranks by (presenceFor in pointsLogic.js), so
   // a destination's hints here always agree with its results there.
   const chainHintsFor = (destinationName) => {
@@ -120,19 +156,31 @@ export default function ExplorePage() {
     navigate('/destination')
   }
 
-  const renderGrid = (items) => (
-    <div className="explore-page__grid">
-      {items.map((d) => (
-        <ExploreDestinationCard
-          key={d.name}
-          destination={d}
-          chainHints={chainHintsFor(d.name)}
-          onChoose={handleChoose}
-          unit={market.home.unit}
-        />
-      ))}
-    </div>
-  )
+  const renderGrid = (rawItems) => {
+    const items = prepare(rawItems)
+    if (rawItems.length > 0 && items.length === 0) {
+      return (
+        <p className="explore-page__empty">
+          None of these match that view yet. Try a shorter stay or "All destinations".
+        </p>
+      )
+    }
+    return (
+      <div className="explore-page__grid">
+        {items.map((d) => (
+          <ExploreDestinationCard
+            key={d.name}
+            destination={d}
+            chainHints={chainHintsFor(d.name)}
+            reach={hasPoints ? reachFor(d.name) : null}
+            stayNights={stayNights}
+            onChoose={handleChoose}
+            unit={market.home.unit}
+          />
+        ))}
+      </div>
+    )
+  }
 
   return (
     <section className="explore-page">
@@ -168,6 +216,17 @@ export default function ExplorePage() {
               <> "Local" means roughly within {market.domestic.radiusLabel}.</>
             )}
           </p>
+
+          <PointsReachPanel
+            holders={holders}
+            hasMemberships={state.memberships.length > 0}
+            stayNights={stayNights}
+            onStay={setStayNights}
+            view={view}
+            onView={setView}
+            sort={sort}
+            onSort={setSort}
+          />
 
           {market.domestic && domesticSplit && (
             <div className="explore-page__section">

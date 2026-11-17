@@ -17,7 +17,7 @@ A hotel loyalty points optimizer. Add the loyalty programs you belong to, tell i
 - **See what each property tier means.** Each program's Brands tab on Results lists example brands for Budget/Midscale, Upscale, Upper Upscale and Luxury, each linking to the brand's own site. The More Hotel Info page groups each chain's brands the same way.
 - **Remember on this device (opt-in).** Keep your programs, balances and card points between visits without an account.
 - **A "check a real price" calculator** on every points-based result: type the cash and points price you found on the chain's own site and it tells you whether to use points, pay cash, or that it's a close call, plus the total for your stay and whether your balance covers it.
-- **Explore Destinations** — don't know where you're headed yet? Pick your hometown from a grouped city dropdown and browse destinations sectioned into Domestic, the other country's, and International, each showing which of your programs have good presence there.
+- **Explore Destinations** — don't know where you're headed yet? Pick your hometown from a grouped city dropdown and browse destinations sectioned into Domestic, the other country's, and International, each showing which of your programs have good presence there. If you've entered points, each destination also shows whether your points reach it now or after a bit more saving (for a stay length you pick), and you can filter or sort by that.
 - **More Hotel Info** (`/hotels`) — a full reference browser for all 12 chains: sub-brand families (each one expandable with a positioning blurb and a link to that brand's own site), the complete elite tier ladder, and how each program's redemption math actually works.
 
 ## Chains covered
